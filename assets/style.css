@@ -311,3 +311,5 @@ a.dia{cursor:pointer;width:fit-content;margin:40px auto;padding:10px;transition:
 a.dia:hover{transform:translateY(4px)}
 a.dia:hover i{background:var(--or2)}
 #intro,#profil{scroll-margin-top:80px}
+.tl .res{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;background:var(--or);color:#fff;padding:3px 9px;margin-top:6px;margin-left:4px;border-radius:3px;font-weight:700}
+.tl .lgo img[src*="marine"]{max-height:44px}
