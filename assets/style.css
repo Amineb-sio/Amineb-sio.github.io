@@ -295,3 +295,4 @@ body.lock{overflow:hidden}
 .road div:not(.on) .rl{opacity:.85}
 @media(max-width:620px){.road{flex-direction:column}.road:before{display:block;left:30px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.road div{display:grid;grid-template-columns:62px 1fr;column-gap:16px;align-items:center;text-align:left;padding:0 0 18px}.road .rl{grid-row:span 2;margin:0}.road b{align-self:end}.road div>span:last-child{align-self:start}}
 .road .rl img[src*="splunk"]{width:46px}
+nav.top .brand img{width:24px;height:24px;display:inline-block;vertical-align:-6px;margin-right:10px}
