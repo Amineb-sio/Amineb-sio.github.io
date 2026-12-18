@@ -1,2 +1,6 @@
-# Amineb-sio.github.io
-Mon portfolio : projets réseau, système et cybersécurité (BTS SIO, Licence AIS, Master, alternances ENIA et INHA)
+# Portfolio – Amine Lapierre
+
+Site personnel : analyste SOC / ingénieur cybersécurité, systèmes et réseaux.
+Projets BTS SIO, Bachelor AIS, Master, expérience en entreprise (ENIA Architectes, INHA), certifications et carte des cybermenaces.
+
+En ligne : https://amineb-sio.github.io
