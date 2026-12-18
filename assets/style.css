@@ -296,3 +296,10 @@ body.lock{overflow:hidden}
 @media(max-width:620px){.road{flex-direction:column}.road:before{display:block;left:30px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.road div{display:grid;grid-template-columns:62px 1fr;column-gap:16px;align-items:center;text-align:left;padding:0 0 18px}.road .rl{grid-row:span 2;margin:0}.road b{align-self:end}.road div>span:last-child{align-self:start}}
 .road .rl img[src*="splunk"]{width:46px}
 nav.top .brand img{width:24px;height:24px;display:inline-block;vertical-align:-6px;margin-right:10px}
+/* transition douce entre "En bref" et la section Profil */
+.brief{position:relative;z-index:2;margin-bottom:0}
+.brief+section.para{margin-top:0;padding-top:200px}
+.para:before{background:linear-gradient(180deg,#0b1120 0%,rgba(11,17,32,.88) 14%,rgba(11,17,32,.62) 42%,rgba(11,17,32,.85) 80%,#0b1120 100%)}
+.brief+section.para:after{content:"";position:absolute;left:50%;top:70px;width:2px;height:70px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--or));opacity:.7}
+@media(max-width:860px){.brief+section.para{padding-top:150px}.brief+section.para:after{top:45px;height:55px}}
+.brief{margin-bottom:40px}
