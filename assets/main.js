@@ -7,7 +7,9 @@ addEventListener('scroll', () => {
 
 // Menu mobile
 const nav = document.querySelector('nav.top');
-document.querySelector('.burger')?.addEventListener('click', () => nav.classList.toggle('open'));
+const burger = document.querySelector('.burger');
+burger?.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.classList.toggle('x', o); burger.setAttribute('aria-expanded', o); document.body.classList.toggle('lock', o); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger?.classList.remove('x'); document.body.classList.remove('lock'); }));
 
 // Titres découpés lettre par lettre
 document.querySelectorAll('.split').forEach(el => {
