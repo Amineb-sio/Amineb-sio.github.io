@@ -284,3 +284,14 @@ body.lock{overflow:hidden}
 /* accessibilité : moins d'animations si demandé */
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.split span{opacity:1!important;transform:none!important}}
 @media(max-width:860px){.scroll-ico{display:none}}
+/* logos feuille de route */
+.road:before{top:31px}
+.road div{padding-top:0}
+.road div:before{display:none}
+.road .rl{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 12px;border-radius:50%;background:#fff;border:3px solid var(--ln);position:relative;z-index:1;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .3s}
+.road .rl img{width:30px;height:30px;object-fit:contain}
+.road div.on .rl{border-color:var(--or);box-shadow:0 0 0 6px rgba(79,124,255,.22),0 8px 22px rgba(0,0,0,.35)}
+.road div:hover .rl{transform:translateY(-4px)}
+.road div:not(.on) .rl{opacity:.85}
+@media(max-width:620px){.road{flex-direction:column}.road:before{display:block;left:30px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.road div{display:grid;grid-template-columns:62px 1fr;column-gap:16px;align-items:center;text-align:left;padding:0 0 18px}.road .rl{grid-row:span 2;margin:0}.road b{align-self:end}.road div>span:last-child{align-self:start}}
+.road .rl img[src*="splunk"]{width:46px}
