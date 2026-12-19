@@ -392,12 +392,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or2);outline-offset
 #totop svg{width:18px;height:18px}
 
 /* ======== curseur : cercle discret qui suit la souris (le curseur normal reste visible) ======== */
-.cur-ring{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid rgba(122,162,255,.7);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s,width .2s,height .2s,margin .2s,background .2s,border-color .2s}
-html.cur-on .cur-ring{opacity:1}
-html.cur-hover .cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(79,124,255,.12);border-color:var(--or2)}
-html.cur-text .cur-ring{opacity:0}
-@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur-ring{display:none}}
 @media(max-width:860px){a.scroll-ico{display:none}.hero:after{display:none}}
 /* v14 TryHackMe */
 .thm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px;margin:34px 0 60px}
 .thm-b iframe{max-width:100%;border:0}
+
+/* v15 curseur unique (le curseur système est remplacé, pas doublé) */
+@media (pointer:fine){html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%225%22%20fill%3D%22%234f7cff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E") 10 10,auto}
+a,button,.tile,[data-zoom] img,.schema .pane img,.tabs button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2211%22%20fill%3D%22rgba%2879%2C124%2C255%2C.18%29%22%20stroke%3D%22%237aa2ff%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") 16 16,pointer}
+input,textarea,[contenteditable]{cursor:text}}
+.job.perso{margin-top:46px}

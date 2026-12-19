@@ -67,25 +67,3 @@ if (role) {
   document.body.appendChild(b);
   addEventListener('scroll', () => b.classList.toggle('on', scrollY > 700), { passive: true });
 })();
-
-// Curseur : petit cercle qui suit la souris (souris uniquement)
-(() => {
-  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const root = document.documentElement;
-  const ring = document.createElement('div'); ring.className = 'cur-ring';
-  document.body.append(ring);
-  let x = -100, y = -100, rx = x, ry = y;
-  addEventListener('mousemove', e => {
-    x = e.clientX; y = e.clientY;
-    root.classList.add('cur-on');
-    const t = e.target;
-    root.classList.toggle('cur-hover', !!t.closest('a,button,.tile,[data-zoom] img,.schema .pane img'));
-    root.classList.toggle('cur-text', !!t.closest('input,textarea,[contenteditable],iframe'));
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
-  (function loop() {
-    rx += (x - rx) * 0.25; ry += (y - ry) * 0.25;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(loop);
-  })();
-})();
