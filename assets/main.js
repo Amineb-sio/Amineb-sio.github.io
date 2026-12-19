@@ -57,3 +57,40 @@ if (role) {
   };
   tick();
 }
+
+// Bouton retour en haut
+(() => {
+  const b = document.createElement('button');
+  b.id = 'totop'; b.setAttribute('aria-label', 'Revenir en haut de la page'); b.title = 'Haut de page';
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
+  b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(b);
+  addEventListener('scroll', () => b.classList.toggle('on', scrollY > 700), { passive: true });
+})();
+
+// Curseur « viseur » : souris uniquement, désactivé si animations réduites
+(() => {
+  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const root = document.documentElement;
+  const dot = document.createElement('div'); dot.className = 'cur-dot';
+  const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.innerHTML = '<i></i><i></i><i></i><i></i>';
+  document.body.append(dot, ring);
+  root.classList.add('cur-ready');
+  let x = -100, y = -100, rx = x, ry = y;
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate(${x}px,${y}px)`;
+    root.classList.add('cur-on');
+    const t = e.target;
+    root.classList.toggle('cur-hover', !!t.closest('a,button,.tile,[data-zoom] img,.schema .pane img,label,select'));
+    root.classList.toggle('cur-text', !!t.closest('input,textarea,[contenteditable],iframe'));
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
+  addEventListener('mousedown', () => root.classList.add('cur-down'));
+  addEventListener('mouseup', () => root.classList.remove('cur-down'));
+  (function loop() {
+    rx += (x - rx) * 0.22; ry += (y - ry) * 0.22;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();

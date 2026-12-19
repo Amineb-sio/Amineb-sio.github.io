@@ -362,3 +362,51 @@ a.dia:hover i{background:var(--or2)}
 .tl .dip:hover{border-color:var(--or2)}
 .tl .it:nth-child(odd) .dip{margin-left:auto}
 @media(max-width:760px){.tl .it:nth-child(odd) .dip{margin-left:0}}
+
+/* ======== v6 : finitions visuelles ======== */
+/* fond : grille discrète + halo, fixe derrière tout le site */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(rgba(122,162,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.045) 1px,transparent 1px);
+ background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 35%,transparent 85%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 35%,transparent 85%)}
+.hero:after{content:"";position:absolute;right:8%;top:22%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(79,124,255,.18),transparent 65%);filter:blur(10px);z-index:-1;pointer-events:none}
+/* accessibilité : focus clavier visible */
+a:focus-visible,button:focus-visible{outline:2px solid var(--or2);outline-offset:3px;border-radius:6px}
+/* boutons : survol plus doux */
+.btn{transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,124,255,.28)}
+.btn:not(.f):hover{background:rgba(79,124,255,.12)}
+/* tuiles Portfolio : image nette en haut, texte en dessous */
+.tile{height:auto;display:flex;flex-direction:column;border-radius:14px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.tile img{position:static;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;opacity:1;filter:none;background:#fff}
+.tile .in{position:static;background:var(--bk2);padding:20px 22px 22px;flex:1;justify-content:flex-start}
+.tile:hover{transform:translateY(-6px);border-color:var(--or);box-shadow:0 18px 40px rgba(79,124,255,.18)}
+.tile:hover img{transform:scale(1.04);opacity:1;filter:none}
+.tile .go{transform:none;opacity:.85;color:var(--or2)}
+.tile .im{overflow:hidden;border-bottom:1px solid var(--ln)}
+/* cartes : même rayon partout */
+.cr,.cert,.links a{border-radius:12px}
+/* retour en haut */
+#totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:rgba(15,23,42,.85);backdrop-filter:blur(6px);color:var(--or2);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;z-index:90;cursor:pointer}
+#totop.on{opacity:1;pointer-events:auto;transform:none}
+#totop:hover{border-color:var(--or);background:rgba(79,124,255,.18)}
+#totop svg{width:18px;height:18px}
+
+/* ======== curseur « viseur » (souris uniquement) ======== */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--or2);box-shadow:0 0 10px rgba(122,162,255,.9)}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;transition:opacity .25s,width .25s,height .25s,margin .25s}
+.cur-ring i{position:absolute;width:9px;height:9px;border:2px solid rgba(122,162,255,.85);transition:all .25s}
+.cur-ring i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.cur-ring i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.cur-ring i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.cur-ring i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
+html.cur-hover .cur-ring{width:48px;height:48px;margin:-24px 0 0 -24px}
+html.cur-hover .cur-ring i{border-color:#fff}
+html.cur-down .cur-ring{width:26px;height:26px;margin:-13px 0 0 -13px}
+html.cur-text .cur-ring{opacity:0}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.cur-ready,html.cur-ready a,html.cur-ready button,html.cur-ready .tile,html.cur-ready [data-zoom] img,html.cur-ready .schema .pane img{cursor:none}
+}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur-dot,.cur-ring{display:none}}
+@media(max-width:860px){a.scroll-ico{display:none}.hero:after{display:none}}
