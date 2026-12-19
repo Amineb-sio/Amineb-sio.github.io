@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1120">
 <title>Projet Licence AIS · Amine Lapierre</title><meta name="description" content="Projet de fin d'études de la Licence AIS : moderniser et sécuriser l'infrastructure de CultureArt (GLPI, Zimbra, Zabbix, Snort, durcissement AD, sauvegarde).">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=13">
 <meta property="og:title" content="Projet Licence AIS · Amine Lapierre"><meta property="og:description" content="Moderniser et sécuriser l'infrastructure d'une structure de 30 personnes, avec un budget de 5 000 €."><meta property="og:image" content="img/licence/schema-apres.jpg">
 </head><body>
 <div id="progress"></div>
@@ -61,7 +61,7 @@
 </div></section>
 <div class="lb" id="lb"><img alt=""></div>
 <footer>© 2026 par Amine Lapierre · <a href="https://www.linkedin.com/in/aminesisr" target="_blank">LinkedIn</a> · <a href="https://github.com/Amineb-sio" target="_blank">GitHub</a></footer>
-<script src="assets/main.js?v=5"></script>
+<script src="assets/main.js?v=6"></script>
 <script>
 document.querySelectorAll('.schema .tabs button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.schema');s.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));s.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));}));
 const lb=document.getElementById('lb');document.querySelectorAll('.schema .pane img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on');}));lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
