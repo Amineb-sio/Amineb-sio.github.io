@@ -398,3 +398,6 @@ html.cur-hover .cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;backgroun
 html.cur-text .cur-ring{opacity:0}
 @media (pointer:coarse),(prefers-reduced-motion:reduce){.cur-ring{display:none}}
 @media(max-width:860px){a.scroll-ico{display:none}.hero:after{display:none}}
+/* v14 TryHackMe */
+.thm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px;margin:34px 0 60px}
+.thm-b iframe{max-width:100%;border:0}
