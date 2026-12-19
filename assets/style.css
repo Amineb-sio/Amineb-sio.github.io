@@ -391,22 +391,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or2);outline-offset
 #totop:hover{border-color:var(--or);background:rgba(79,124,255,.18)}
 #totop svg{width:18px;height:18px}
 
-/* ======== curseur « viseur » (souris uniquement) ======== */
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--or2);box-shadow:0 0 10px rgba(122,162,255,.9)}
-.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;transition:opacity .25s,width .25s,height .25s,margin .25s}
-.cur-ring i{position:absolute;width:9px;height:9px;border:2px solid rgba(122,162,255,.85);transition:all .25s}
-.cur-ring i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
-.cur-ring i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.cur-ring i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
-.cur-ring i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
-html.cur-hover .cur-ring{width:48px;height:48px;margin:-24px 0 0 -24px}
-html.cur-hover .cur-ring i{border-color:#fff}
-html.cur-down .cur-ring{width:26px;height:26px;margin:-13px 0 0 -13px}
+/* ======== curseur : cercle discret qui suit la souris (le curseur normal reste visible) ======== */
+.cur-ring{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid rgba(122,162,255,.7);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .25s,width .2s,height .2s,margin .2s,background .2s,border-color .2s}
+html.cur-on .cur-ring{opacity:1}
+html.cur-hover .cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(79,124,255,.12);border-color:var(--or2)}
 html.cur-text .cur-ring{opacity:0}
-@media (pointer:fine) and (prefers-reduced-motion:no-preference){
- html.cur-ready,html.cur-ready a,html.cur-ready button,html.cur-ready .tile,html.cur-ready [data-zoom] img,html.cur-ready .schema .pane img{cursor:none}
-}
-@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur-dot,.cur-ring{display:none}}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur-ring{display:none}}
 @media(max-width:860px){a.scroll-ico{display:none}.hero:after{display:none}}

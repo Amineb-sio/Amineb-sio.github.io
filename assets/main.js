@@ -68,28 +68,23 @@ if (role) {
   addEventListener('scroll', () => b.classList.toggle('on', scrollY > 700), { passive: true });
 })();
 
-// Curseur « viseur » : souris uniquement, désactivé si animations réduites
+// Curseur : petit cercle qui suit la souris (souris uniquement)
 (() => {
   if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const root = document.documentElement;
-  const dot = document.createElement('div'); dot.className = 'cur-dot';
-  const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.innerHTML = '<i></i><i></i><i></i><i></i>';
-  document.body.append(dot, ring);
-  root.classList.add('cur-ready');
+  const ring = document.createElement('div'); ring.className = 'cur-ring';
+  document.body.append(ring);
   let x = -100, y = -100, rx = x, ry = y;
   addEventListener('mousemove', e => {
     x = e.clientX; y = e.clientY;
-    dot.style.transform = `translate(${x}px,${y}px)`;
     root.classList.add('cur-on');
     const t = e.target;
-    root.classList.toggle('cur-hover', !!t.closest('a,button,.tile,[data-zoom] img,.schema .pane img,label,select'));
+    root.classList.toggle('cur-hover', !!t.closest('a,button,.tile,[data-zoom] img,.schema .pane img'));
     root.classList.toggle('cur-text', !!t.closest('input,textarea,[contenteditable],iframe'));
   }, { passive: true });
   document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
-  addEventListener('mousedown', () => root.classList.add('cur-down'));
-  addEventListener('mouseup', () => root.classList.remove('cur-down'));
   (function loop() {
-    rx += (x - rx) * 0.22; ry += (y - ry) * 0.22;
+    rx += (x - rx) * 0.25; ry += (y - ry) * 0.25;
     ring.style.transform = `translate(${rx}px,${ry}px)`;
     requestAnimationFrame(loop);
   })();
