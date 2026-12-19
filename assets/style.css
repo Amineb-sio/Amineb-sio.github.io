@@ -402,3 +402,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or2);outline-offset
 a,button,.tile,[data-zoom] img,.schema .pane img,.tabs button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2211%22%20fill%3D%22rgba%2879%2C124%2C255%2C.18%29%22%20stroke%3D%22%237aa2ff%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") 16 16,pointer}
 input,textarea,[contenteditable]{cursor:text}}
 .job.perso{margin-top:46px}
+.job.perso2 .thm{justify-content:flex-start;margin:22px 0 0}
+.job.perso2 li a{color:var(--or2);text-decoration:underline}
