@@ -1,25 +1,68 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1120">
-<title>Projets Master Cybersécurité · Amine Lapierre</title><meta name="description" content="Projets du Master Cybersécurité à Sup de Vinci.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=9">
-<meta property="og:title" content="Projets Master Cybersécurité · Amine Lapierre"><meta property="og:description" content="Projets du Master Cybersécurité à Sup de Vinci."><meta property="og:image" content="img/photo.png">
+<title>Projets Master Cybersécurité · Amine Lapierre</title><meta name="description" content="Projets du Master Cybersécurité à Sup de Vinci : SOC externalisé (Wazuh, ELK, TheHive, Cortex) et Toolbox de pentest automatisée.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=10">
+<meta property="og:title" content="Projets Master Cybersécurité · Amine Lapierre"><meta property="og:description" content="Un SOC externalisé côté défense, une toolbox de pentest côté attaque."><meta property="og:image" content="img/master/soc-architecture.jpg">
 </head><body>
 <div id="progress"></div>
 <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="top"><a class="brand" href="index.html"><img src="img/logo.svg" alt="">Amine Lapierre</a><a href="index.html">Accueil</a><a href="index.html#parcours">Parcours</a><a href="bts.html">BTS SIO</a><a href="licence.html">Licence AIS</a><a href="master.html" class=on>Master</a><a href="entreprise.html">Entreprise</a><a href="certifications.html">Certifications</a><a href="veille.html">Cybermenaces</a><a href="index.html#contact">Contact</a></nav>
-<section style="padding-bottom:30px;padding-top:150px"><div class="wrap"><h1 class="wide split page-title" style="text-align:center;font-size:clamp(2rem,5vw,3.6rem)">Projets Master</h1><p class="sub rv">2024 – 2026 · Sup de Vinci · Expert en architectures sécurisées des SI</p><p class="intro rv">Les projets du Master, côté offensif et côté défensif. D'autres arrivent : home lab Splunk et Toolbox v2.</p></div></section><section style="padding-top:20px"><div class="wrap">
-<div class="job rv"><div class="meta"><span class="y">Projet de Master</span><h3>Toolbox de pentest</h3><span>Python</span></div><div><ul>
-<li>Automatise un test d'intrusion, de la <b>reconnaissance</b> à l'<b>exploitation</b>, et centralise les résultats.</li>
-<li>Reconnaissance et web : Nmap, Subfinder, theHarvester, Gobuster, Nikto, WPScan, OWASP, sqlmap.</li>
-<li>Exploitation et réseau : Hydra, John the Ripper, Metasploit, tcpdump, Wireshark.</li></ul>
-<div class="cta"><a class="btn f" href="https://github.com/Amineb-sio/Toolbox" target="_blank">Voir le code sur GitHub</a></div></div></div>
-<div class="job rv"><div class="meta"><span class="y">Projet de Master</span><h3>SOC sur infrastructure simulée</h3><span>Blue team</span></div><div><ul>
-<li>Installation et pilotage d'un <b>SOC complet</b> sur une infrastructure de test.</li>
-<li>Collecte des logs, corrélation et détection, gestion des incidents.</li></ul>
-<div class="chips"><span>SIEM</span><span>Wazuh</span><span>TheHive / Cortex</span><span>MITRE ATT&amp;CK</span></div></div></div>
-<div class="job rv" style="opacity:.75"><div class="meta"><span class="y">En cours</span><h3>Home lab Splunk</h3><span>Détection</span></div><div><ul>
+<section style="padding-bottom:30px;padding-top:150px"><div class="wrap"><h1 class="wide split page-title" style="text-align:center;font-size:clamp(2rem,5vw,3.6rem)">Projets Master</h1><p class="sub rv">2024 – 2026 · Sup de Vinci · Expert en architectures sécurisées des SI</p><p class="intro rv">Deux projets d'équipe, un de chaque côté : un SOC externalisé pour détecter et répondre aux incidents, et une toolbox qui automatise les tests d'intrusion. Chaque dossier complet est en lecture libre.</p></div></section>
+<section style="padding-top:20px"><div class="wrap">
+
+<div class="facts rv">
+<div><b>2</b><span>projets d'équipe documentés</span></div>
+<div><b>240+</b><span>pages de documentation technique</span></div>
+<div><b>Blue team</b><span>SIEM, SOAR, détection</span></div>
+<div><b>Red team</b><span>pentest automatisé</span></div>
+</div>
+
+<div class="proj rv">
+<div class="shot" data-zoom><img src="img/master/soc-architecture.jpg" alt="Architecture du SOC : pfSense avec Snort, serveurs Exchange, TheHive, ELK, Wazuh, poste Windows et contrôleur de domaine"></div>
+<div>
+<span class="k">Projet de Master 2 · 2025 – 2026 · Blue team</span>
+<h3>SOC externalisé « OPEN-ATLAS »</h3>
+<p class="who">Équipe de 4 · client fictif : un réseau de 30 centres d'audioprothésistes</p>
+<p class="d">Concevoir et déployer un SOC clés en main pour un client du secteur de la santé, sans équipe sécurité interne et soumis au RGPD et à l'HDS.</p>
+<ul>
+<li><b>Wazuh</b> en SIEM, avec des agents sur l'Active Directory, Exchange et les postes, enrichis par <b>Sysmon</b>.</li>
+<li><b>ELK Stack</b> pour centraliser et visualiser les logs, <b>pfSense + Snort</b> en entrée de réseau.</li>
+<li><b>TheHive et Cortex</b> pour la gestion des incidents : les alertes Wazuh deviennent des cas, enrichis automatiquement (AbuseIPDB, URLhaus).</li>
+<li>Scénarios d'attaque joués depuis <b>Kali</b> : brute force RDP, élévation de privilèges, exfiltration de dossiers patients.</li>
+</ul>
+<div class="role"><b>Mon rôle : chef de projet et intégrateur SOAR.</b> Coordination de l'équipe et des livrables, déploiement de TheHive, intégration TheHive ↔ Cortex par clés API, activation des analyseurs de threat intelligence et mise en place des index Kibana.</div>
+<div class="chips"><span>Wazuh</span><span>ELK</span><span>TheHive</span><span>Cortex</span><span>Sysmon</span><span>Snort</span><span>Active Directory</span><span>Exchange</span><span>MITRE ATT&amp;CK</span></div>
+<div class="cta"><a class="btn f" href="docs/master/soc-open-atlas.pdf" target="_blank">Lire le dossier (119 p.)</a></div>
+</div>
+</div>
+
+<div class="proj rv">
+<div class="shot" data-zoom><img src="img/master/toolbox-interface.jpg" alt="Interface de la Toolbox « Le Partenaire » : pôles Administration, Sécurité et Développement"></div>
+<div>
+<span class="k">Projet de Master 1 · 2024 – 2025 · Red team</span>
+<h3>Toolbox de pentest « Le Partenaire »</h3>
+<p class="who">Équipe de 3 · application web en Python</p>
+<p class="d">Une plateforme qui automatise un test d'intrusion, de la reconnaissance à l'exploitation, avec des accès par rôle et des rapports exportables.</p>
+<ul>
+<li>Une quinzaine d'outils intégrés : <b>Nmap</b>, <b>Metasploit</b>, <b>OWASP ZAP</b>, <b>sqlmap</b>, Hydra, John the Ripper, Nikto, WPScan, Gobuster, theHarvester, Subfinder, Wireshark.</li>
+<li>Connexion unique avec <b>Keycloak</b> et pôles visibles selon le rôle de l'utilisateur.</li>
+<li>Services en <b>Docker</b> (PostgreSQL, pgAdmin, Portainer), rapports HTML / JSON / PDF, sauvegardes et journalisation.</li>
+<li>Déployée en production sur une VM <b>Azure</b> derrière un groupe de sécurité réseau.</li>
+</ul>
+<div class="role"><b>Ma part :</b> l'architecture globale, l'interface et la gestion des rôles, l'authentification Keycloak, la journalisation, les sauvegardes, l'intégration de Metasploit, Wireshark et sqlmap, et le déploiement sur Azure.</div>
+<div class="chips"><span>Python</span><span>Keycloak</span><span>Docker</span><span>PostgreSQL</span><span>Azure</span><span>Metasploit</span><span>Nmap</span></div>
+<div class="cta"><a class="btn f" href="docs/master/toolbox-le-partenaire.pdf" target="_blank">Lire le dossier (122 p.)</a><a class="btn" href="https://github.com/Amineb-sio/Toolbox" target="_blank">Voir le code sur GitHub</a></div>
+</div>
+</div>
+
+<div class="job rv" style="opacity:.8"><div class="meta"><span class="y">En cours</span><h3>Home lab Splunk</h3><span>Détection</span></div><div><ul>
 <li>Instance <b>Splunk Enterprise</b> personnelle : recherches SPL, alertes, dashboards.</li>
 <li>Préparation de la Splunk Power User.</li></ul></div></div>
+
 </div></section>
+<div class="lb" id="lb"><img alt=""></div>
 <footer>© 2026 par Amine Lapierre · <a href="https://www.linkedin.com/in/aminesisr" target="_blank">LinkedIn</a> · <a href="https://github.com/Amineb-sio" target="_blank">GitHub</a></footer>
-<script src="assets/main.js?v=4"></script></body></html>
+<script src="assets/main.js?v=4"></script>
+<script>
+const lb=document.getElementById('lb');document.querySelectorAll('[data-zoom] img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on');}));lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script></body></html>

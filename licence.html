@@ -1,14 +1,68 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1120">
-<title>Projet Licence AIS · Amine Lapierre</title><meta name="description" content="Projet de la Licence Administrateur d’infrastructures sécurisées.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=9">
-<meta property="og:title" content="Projet Licence AIS · Amine Lapierre"><meta property="og:description" content="Projet de la Licence Administrateur d’infrastructures sécurisées."><meta property="og:image" content="img/photo.png">
+<title>Projet Licence AIS · Amine Lapierre</title><meta name="description" content="Projet de fin d'études de la Licence AIS : moderniser et sécuriser l'infrastructure de CultureArt (GLPI, Zimbra, Zabbix, Snort, durcissement AD, sauvegarde).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=10">
+<meta property="og:title" content="Projet Licence AIS · Amine Lapierre"><meta property="og:description" content="Moderniser et sécuriser l'infrastructure d'une structure de 30 personnes, avec un budget de 5 000 €."><meta property="og:image" content="img/licence/schema-apres.jpg">
 </head><body>
 <div id="progress"></div>
 <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav class="top"><a class="brand" href="index.html"><img src="img/logo.svg" alt="">Amine Lapierre</a><a href="index.html">Accueil</a><a href="index.html#parcours">Parcours</a><a href="bts.html">BTS SIO</a><a href="licence.html" class=on>Licence AIS</a><a href="master.html">Master</a><a href="entreprise.html">Entreprise</a><a href="certifications.html">Certifications</a><a href="veille.html">Cybermenaces</a><a href="index.html#contact">Contact</a></nav>
-<section style="padding-bottom:30px;padding-top:150px"><div class="wrap"><h1 class="wide split page-title" style="text-align:center;font-size:clamp(2rem,5vw,3.6rem)">Projet Licence AIS</h1><p class="sub rv">2023 – 2024 · ITIC Paris · Administrateur d'infrastructures sécurisées</p><p class="intro rv">Administration et sécurisation d'infrastructures : réseau, systèmes, supervision et politique de sécurité.</p></div></section><section style="padding-top:20px"><div class="wrap">
-<div class="soonbox rv"><b>Le compte rendu du projet arrive très bientôt.</b><span>En attendant, mes projets réseau et système sont sur la page BTS et mon expérience sur la page Entreprise.</span><div class="cta" style="justify-content:center"><a class="btn f" href="bts.html">Projets BTS</a><a class="btn" href="entreprise.html">Projets entreprise</a></div></div>
+<section style="padding-bottom:30px;padding-top:150px"><div class="wrap"><h1 class="wide split page-title" style="text-align:center;font-size:clamp(2rem,5vw,3.6rem)">Projet Licence AIS</h1><p class="sub rv">2023 – 2024 · ITIC Paris · Administrateur d'infrastructures sécurisées</p><p class="intro rv">Mon projet de fin d'études : moderniser et sécuriser toute l'infrastructure de CultureArt, une jeune structure de 30 personnes, avec un budget de 5 000 €. Ticketing, messagerie, supervision, détection d'intrusion, durcissement de l'Active Directory et sauvegarde, de l'étude des besoins jusqu'aux tests de restauration.</p></div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="facts rv">
+<div><b>4 mois</b><span>janvier → avril 2024</span></div>
+<div><b>6 chantiers</b><span>menés de bout en bout</span></div>
+<div><b>30</b><span>utilisateurs concernés</span></div>
+<div><b>1 771 €</b><span>HT par an, pour 5 000 € de budget</span></div>
+</div>
+
+<div class="case rv">
+<span class="k">Le contexte</span>
+<h3>Une structure qui démarre, avec une informatique à construire</h3>
+<div class="steps">
+<div><i>1</i><b>Support</b><span>Un seul technicien, et aucun outil pour suivre les incidents.</span></div>
+<div><i>2</i><b>Communication</b><span>Des échanges par mails personnels, sans messagerie d'entreprise.</span></div>
+<div><i>3</i><b>Visibilité</b><span>Serveurs et routeurs peu supervisés, pannes découvertes trop tard.</span></div>
+<div><i>4</i><b>Sécurité</b><span>Comptes inactifs jamais désactivés, pas de sauvegarde planifiée.</span></div>
+</div>
+<p class="note">La question : comment répondre à ces besoins de communication, de supervision, de support, de sécurité et de sauvegarde sans dépasser le budget ?</p>
+</div>
+
+<h2 class="pj-h rv"><small>Architecture</small>L'infrastructure, avant et après</h2>
+<p class="gsub rv">Pare-feu pfSense redondés (maître / esclave, IP virtuelle), LAN 172.16.10.0/24, hyperviseur vSphere sur baie Dell Unity. Trois serveurs au départ, six à l'arrivée.</p>
+<div class="schema rv">
+<div class="tabs"><button class="on" data-p="apres">Après le projet</button><button data-p="avant">Avant le projet</button></div>
+<div class="pane on" id="p-apres"><img src="img/licence/schema-apres.jpg" alt="Schéma de la nouvelle infrastructure de CultureArt : pfSense avec Snort, six serveurs (SCD, Backup, Fichiers, Zimbra, Zabbix, GLPI)"></div>
+<div class="pane" id="p-avant"><img src="img/licence/schema-avant.jpg" alt="Schéma de l'infrastructure de départ de CultureArt : pfSense, trois serveurs (SCD, Backup, Fichiers)"></div>
+<p class="cap">Cliquez sur le schéma pour l'agrandir.</p>
+</div>
+
+<h2 class="pj-h rv"><small>Réalisation</small>Les 6 chantiers</h2>
+<p class="gsub rv">Pour chacun : comparatif de trois solutions, choix argumenté, mise en place et tests. Chaque carte ouvre directement la bonne partie du dossier.</p>
+<div class="gal">
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=7" target="_blank"><div class="im"><img loading="lazy" src="img/licence/glpi.jpg" alt="Parc informatique remonté dans GLPI"></div><div class="tx"><span class="num">01</span><h3>Ticketing et gestion de parc</h3><p>GLPI 10 et GLPI Agent déployé par GPO sur tous les postes. Connexion des utilisateurs avec leur compte Active Directory (LDAP).</p><div class="chips"><span>GLPI</span><span>GPO</span><span>LDAP</span></div><span class="dl">Lire la partie</span></div></a>
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=12" target="_blank"><div class="im"><img loading="lazy" src="img/licence/zimbra.jpg" alt="Comptes de messagerie dans la console Zimbra"></div><div class="tx"><span class="num">02</span><h3>Messagerie d'entreprise</h3><p>Zimbra sur Ubuntu, authentification Active Directory et création automatique des boîtes mail à partir de l'annuaire.</p><div class="chips"><span>Zimbra</span><span>Active Directory</span><span>DNS / MX</span></div><span class="dl">Lire la partie</span></div></a>
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=17" target="_blank"><div class="im dk"><img loading="lazy" src="img/licence/zabbix.jpg" alt="Hôtes supervisés dans Zabbix"></div><div class="tx"><span class="num">03</span><h3>Supervision</h3><p>Zabbix 6.4 sur tous les serveurs et les deux pare-feu, agents chiffrés en PSK. Alertes par mail et par SMS grâce à un modem 4G.</p><div class="chips"><span>Zabbix</span><span>PSK</span><span>Alertes SMS</span></div><span class="dl">Lire la partie</span></div></a>
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=24" target="_blank"><div class="im"><img loading="lazy" src="img/licence/snort.jpg" alt="Hôtes bloqués par Snort sur pfSense"></div><div class="tx"><span class="num">04</span><h3>IDS / IPS réseau</h3><p>Snort sur pfSense avec les règles Talos, ET Open et Feodo Tracker. Blocage automatique, testé sur du trafic pair-à-pair.</p><div class="chips"><span>Snort</span><span>pfSense</span><span>IPS</span></div><span class="dl">Lire la partie</span></div></a>
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=28" target="_blank"><div class="im"><img loading="lazy" src="img/licence/script-ad.jpg" alt="Tâche planifiée qui lance le script PowerShell"></div><div class="tx"><span class="num">05</span><h3>Durcissement de l'Active Directory</h3><p>Script PowerShell qui désactive les comptes inactifs depuis 90 jours, selon les recommandations de l'ANSSI. Lancé chaque semaine, avec un journal CSV.</p><div class="chips"><span>PowerShell</span><span>ANSSI</span><span>Active Directory</span></div><span class="dl">Lire la partie</span></div></a>
+<a class="cr" href="docs/licence/projet-cultureart.pdf#page=32" target="_blank"><div class="im"><img loading="lazy" src="img/licence/sauvegarde.jpg" alt="Restauration réussie dans BDR Suite"></div><div class="tx"><span class="num">06</span><h3>Sauvegarde et PCA / PRA</h3><p>BDR Suite de Vembu : sauvegardes incrémentielles quotidiennes et restauration testée sur GLPI. Plan de reprise avec ordre de remontée des serveurs.</p><div class="chips"><span>Vembu BDR</span><span>PCA / PRA</span><span>Restauration</span></div><span class="dl">Lire la partie</span></div></a>
+</div>
+
+<h2 class="pj-h rv"><small>Bilan</small>Ce que le projet a apporté</h2>
+<div class="job rv" style="border-top:0;padding-top:20px"><div class="meta"><span class="y">Résultats</span><h3>Cahier des charges tenu</h3><span>Budget respecté</span></div><div><ul>
+<li>Coût total de <b>1 771 € HT par an</b> (licences Zimbra, sauvegarde, règles Snort), loin sous les 5 000 € prévus.</li>
+<li>Chaque solution a été <b>testée en conditions réelles</b> : ticket créé par un utilisateur, alerte SMS reçue, trafic P2P bloqué, compte désactivé, serveur GLPI restauré après suppression.</li>
+<li>Un <b>PCA / PRA</b> rédigé : cellule de crise, consignes en cas d'incident majeur et ordre de remontée des serveurs.</li>
+<li>Pistes pour la suite : sauvegarde externalisée dans le cloud, Nextcloud et OnlyOffice pour les chercheurs, base de données redondante.</li>
+</ul><div class="chips"><span>GLPI</span><span>Zimbra</span><span>Zabbix</span><span>pfSense</span><span>Snort</span><span>Active Directory</span><span>GPO</span><span>PowerShell</span><span>vSphere</span><span>Vembu BDR</span></div></div></div>
+
+<div class="dossier rv"><div class="ic">PDF</div><div><h3>Le dossier complet</h3><p>Mémoire, schémas et documentation technique pas à pas, en 107 pages. Les parties sur l'entreprise d'accueil ont été retirées, et les mots de passe et clés masqués.</p></div><a class="btn f" href="docs/licence/projet-cultureart.pdf" target="_blank">Lire le dossier</a></div>
 </div></section>
+<div class="lb" id="lb"><img alt=""></div>
 <footer>© 2026 par Amine Lapierre · <a href="https://www.linkedin.com/in/aminesisr" target="_blank">LinkedIn</a> · <a href="https://github.com/Amineb-sio" target="_blank">GitHub</a></footer>
-<script src="assets/main.js?v=4"></script></body></html>
+<script src="assets/main.js?v=4"></script>
+<script>
+document.querySelectorAll('.schema .tabs button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.schema');s.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));s.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));}));
+const lb=document.getElementById('lb');document.querySelectorAll('.schema .pane img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on');}));lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script></body></html>
